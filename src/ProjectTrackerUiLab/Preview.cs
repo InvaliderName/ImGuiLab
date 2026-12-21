@@ -90,6 +90,7 @@ internal sealed class Preview
     private enum Mode { Popover, Sidebar, Direct }
     private Mode mode=Mode.Sidebar;
     private bool popupRequested;
+    private Vector2 anchor;
     private (int Job,int Phase,int Step)? origin;
     private (int Job,int Phase,int Step)? target;
     private string hint="";
@@ -279,10 +280,21 @@ internal sealed class Preview
         Same();
         if(Button("undo",T("Rückgängig","Undo"),108)){Restore();CancelPick();}
         Same();if(Button("reset","Reset",65)){assigned.Clear();undo.Clear();Array.Clear(extra);CancelPick();}
-        if(popupRequested){ImGui.OpenPopup("groupPicker");popupRequested=false;}
+        if(popupRequested)
+        {
+            anchor=ImGui.GetMousePos()-ImGui.GetWindowPos();
+            ImGui.OpenPopup("groupPicker");
+            popupRequested=false;
+        }
         if(mode==Mode.Popover)
         {
-            ImGui.SetNextWindowSize(V(390,Math.Min(580,ImGui.GetWindowSize().Y/Scale-36)));
+            var size=V(390,Math.Min(580,ImGui.GetWindowSize().Y/Scale-48));
+            var inset=V(8,32);
+            var offset=anchor+V(8,6);
+            if(offset.X+size.X>ImGui.GetWindowSize().X)offset.X=anchor.X-size.X-8*Scale;
+            var max=Vector2.Max(inset,ImGui.GetWindowSize()-size-V(8,8));
+            ImGui.SetNextWindowPos(ImGui.GetWindowPos()+Vector2.Clamp(offset,inset,max));
+            ImGui.SetNextWindowSize(size);
             if(ImGui.BeginPopup("groupPicker"))
             {
                 try {Panel();}finally{ImGui.EndPopup();}
