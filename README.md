@@ -1,10 +1,16 @@
 # ImGuiLab
 
-Privates Labor für native Dalamud-Oberflächen. Der erste Versuch ist der Project Tracker UI Lab Vorlageneditor mit synthetischen Beispielen. Das Labor lädt keine produktiven Daten. Kein Zugriff auf Projekte, Inventar, Spielzustand oder andere Plugins. Die bisherigen öffentlich eingecheckten Lab-Dateien im Tracker bleiben separat.
+Eigenständiges Labor für native Dalamud-Oberflächen. Der erste Versuch ist der Project Tracker UI Lab Vorlageneditor mit synthetischen Beispielen. Das Labor lädt keine produktiven Daten. Kein Zugriff auf Projekte, Inventar, Spielzustand oder andere Plugins. Die bisherigen öffentlich eingecheckten Lab-Dateien im Tracker bleiben separat.
 
 ## Start
 
-Das Artefakt ProjectTrackerUiLab aus dem erfolgreichen Build entpacken, auch das darin liegende ProjectTrackerUiLab.zip. DLL und JSON zusammen in einem eigenen Ordner belassen. Über den lokalen Dalamud-Dev-Plugin-Pfad laden. Mit /ptui öffnen. Nur eine Lab-Kopie zugleich laden. Der reguläre Tracker kann parallel laufen. Es gibt keinen öffentlichen Release-Workflow.
+In Dalamud unter Settings → Experimental → Custom Plugin Repositories diesen Link hinzufügen und aktivieren:
+
+`https://github.com/InvaliderName/ImGuiLab/releases/latest/download/repo.json`
+
+Im Plugin-Installer **Project Tracker UI Lab** installieren. Mit `/ptui` öffnen. Das Lab ist unabhängig vom Project Tracker und kann parallel laufen. Vorher gegebenenfalls die lokale Dev-Kopie des Labs deaktivieren.
+
+Der Index verweist für Installation und Updates auf das jeweils veröffentlichte versionsgebundene ZIP. Weitere Veröffentlichungen nur nach Freigabe über den manuellen Workflow auf main mit der exakten Versionsnummer.
 
 ## Versuch 01 · Zuordnungen
 

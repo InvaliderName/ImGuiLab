@@ -31,3 +31,18 @@ try {
     if($lab.InternalName -cne $id -or $lab.AssemblyVersion -ne $meta.Version -or $lab.DalamudApiLevel -ne 15){throw 'Invalid UI Lab manifest'}
 }finally{$archive.Dispose()}
 Get-FileHash $zip
+$base='https://github.com/InvaliderName/ImGuiLab'
+$manifest.RepoUrl=$base
+$manifest.Tags=@('ui','preview')
+$link="$base/releases/download/v$($meta.Version)/$id.zip"
+$manifest.DownloadLinkInstall=$link
+$manifest.DownloadLinkUpdate=$link
+$manifest.LastUpdate=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds().ToString()
+$repo="$root/artifacts/repo.json"
+ConvertTo-Json -InputObject @($manifest) | Set-Content $repo -Encoding utf8NoBOM
+$entries=ConvertFrom-Json -NoEnumerate -InputObject (Get-Content $repo -Raw)
+if($entries -isnot [array] -or $entries.Length -ne 1 -or
+   $entries[0].InternalName -cne $lab.InternalName -or $entries[0].AssemblyVersion -cne $lab.AssemblyVersion -or
+   $entries[0].DownloadLinkUpdate -cne $link -or $entries[0].DownloadLinkInstall -cne $link -or
+   $entries[0].DalamudApiLevel -ne 15){throw 'Invalid Dalamud repository'}
+Write-Host "Validated $id $($lab.AssemblyVersion)"
