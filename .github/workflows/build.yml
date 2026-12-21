@@ -1,0 +1,34 @@
+name: Build ImGuiLab
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Fetch Dalamud API 15
+        shell: pwsh
+        run: |
+          $target = Join-Path $env:RUNNER_TEMP Dalamud
+          Invoke-WebRequest https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile dalamud.zip
+          Get-FileHash dalamud.zip
+          Expand-Archive dalamud.zip -DestinationPath $target
+          $version = (Get-Item "$target/Dalamud.dll").VersionInfo.FileVersion
+          Write-Host "Dalamud $version"
+          if ($version -notlike '15.*') { throw "Unexpected Dalamud $version" }
+          "DALAMUD_HOME=$target" >> $env:GITHUB_ENV
+      - name: Build standalone UI Lab preview
+        run: dotnet build src/ProjectTrackerUiLab -c Release -o artifacts/UiLab
+      - name: Check standalone UI Lab package
+        run: ./build/UiLab.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProjectTrackerUiLab
+          path: artifacts/ProjectTrackerUiLab.zip
