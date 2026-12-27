@@ -34,3 +34,9 @@ Der alte Zustand ist unter 5df27b5 erreichbar. Preview.cs und Refinement.cs eins
 | Mediengrenzen und Größen | Fensterinhalt relativ zur nativen Zeilenhöhe statt Browser-Viewport. Kopf und Fuß bleiben sichtbar. Bei sehr schmaler Breite umbrechende Werkzeuge. | Exakte Anpassung nach Vergleich bei konkreter Skalierung, geringer bis mittlerer Aufwand. |
 
 Keine nachgewiesene allgemeine ImGui-Grenze für die Zeilenintegration. Unterschiede in der tatsächlichen Darstellung bleiben bis zur Nutzerprüfung offen. Lokaler Roslyn-Check gegen API 15.0.5.0 einschließlich Prüfung des Anfangszustands, Abbruchkopie und Reset. Keine Ingame-Prüfung durch Work. Der maßgebliche Release-Build läuft in GitHub Actions mit .NET 10 und prüft Assembly, Archiv und Repo-Manifest.
+
+## Veröffentlichung · 27.12.2026
+
+[Quellstand 51e596c](https://github.com/InvaliderName/ImGuiLab/commit/51e596c) · [Release 0.2.0.0 aus 14da89a](https://github.com/InvaliderName/ImGuiLab/releases/tag/v0.2.0.0) · [Prüflauf 52049045827](https://github.com/InvaliderName/ImGuiLab/actions/runs/52049045827).
+
+Build ohne Fehler oder Warnungen. Paket und API-15-Manifest gültig. Beide öffentlichen Downloads stimmen bytegenau mit den geprüften CI-Dateien überein (SHA-256 des ZIP 090ED4920379A7EF5D7C7C830DEA4DEE6E387379265727B53E25D687746A0355). Der einmalig an den geprüften Vorgänger gebundene Release-Auslöser wurde zurückgestellt. Stand für die visuelle Nutzerabnahme bereit. Kein Tracker-Release.

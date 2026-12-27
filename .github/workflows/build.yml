@@ -44,7 +44,7 @@ jobs:
             artifacts/repo.json
   publish:
     needs: build
-    if: github.repository == 'InvaliderName/ImGuiLab' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.event.before == '51e596c57808f93b06a2d2244cbf75d14de6b8d1' && github.event.head_commit.message == 'Publish standalone ImGuiLab 0.2.0.0'
+    if: github.repository == 'InvaliderName/ImGuiLab' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.release != ''
     runs-on: windows-latest
     permissions:
       contents: write
@@ -57,7 +57,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: '0.2.0.0'
+          VERSION: ${{ inputs.release }}
         run: |
           $ErrorActionPreference='Stop'
           $repo=$env:GITHUB_REPOSITORY
