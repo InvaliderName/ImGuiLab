@@ -44,7 +44,7 @@ jobs:
             artifacts/repo.json
   publish:
     needs: build
-    if: github.repository == 'InvaliderName/ImGuiLab' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.event.before == 'a3082975b8497904b514a2e5fb49a9541dab4343' && github.event.head_commit.message == 'Publish ImGuiLab 0.1.1.0 for Sections and Settings review'
+    if: github.repository == 'InvaliderName/ImGuiLab' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.release != ''
     runs-on: windows-latest
     permissions:
       contents: write
@@ -57,7 +57,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: '0.1.1.0'
+          VERSION: ${{ inputs.release }}
         run: |
           $ErrorActionPreference='Stop'
           $repo=$env:GITHUB_REPOSITORY
