@@ -1,5 +1,7 @@
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.Textures;
+using Dalamud.Plugin.Services;
 
 namespace ProjectTrackerUiLab;
 
@@ -142,7 +144,7 @@ internal sealed partial class Mix
         for(int i=0;i<j.Rows.Count;i++)
         {
             var p=j.Rows[i];
-            bool full=Match(p.Name);
+            bool full=Match(p.Name+" "+p.Note);
             if(!full&&!p.Rows.Any(t=>Match(t.Name+" "+t.Note)))continue;
             any=true;
             ImGui.PushID(i);
@@ -152,7 +154,7 @@ internal sealed partial class Mix
                 DrawRow(p,j,0,x,y,w);
                 y+=RowHeight+4;
                 if(!p.Open&&find.Length==0)continue;
-                y=Requirements(p,x,y,w);
+                y=Requirements(p,x,y,w,false);
                 for(int k=0;k<p.Rows.Count;k++)
                 {
                     var t=p.Rows[k];
@@ -164,17 +166,7 @@ internal sealed partial class Mix
                         DrawRow(t,p,k+1,x,y,w);
                         y+=RowHeight;
                         if(!t.Open)continue;
-                        Box(x,y,w,editing?47:36,0x131724);
-                        Box(x,y,3,editing?47:36,0x3c3657);
-                        float left=Narrow?45:84;
-                        Label(x+left,y+18,t.Note==""?"Manueller Abschluss":t.Note,0xb8bdd4,13,w-left-(editing?145:108));
-                        if(editing)
-                        {
-                            if(Button("Details bearbeiten",x+w-141,y+7,138,0,29,Violet))Target(t,p,2,"change");
-                        }
-                        else Label(x+w-102,y+18,p.Name,White,13,88,false,1);
-                        y+=editing?49:38;
-                        y=Requirements(t,x,y,w);
+                        y=Requirements(t,x,y,w,true);
                     }
                     finally{ImGui.PopID();}
                 }
@@ -185,23 +177,84 @@ internal sealed partial class Mix
         Move(x,y);ImGui.Dummy(Size(1,1));
         return y;
     }
-    private float Requirements(Entry row,float x,float y,float w)
+    internal ITextureProvider? Textures;
+    private readonly Dictionary<uint,ISharedImmediateTexture?> icons=[];
+    private void MaterialIcon(string title,float x,float cy)
     {
+        // English item names and icon numbers from the local Lumina Item sheet.
+        uint icon=title switch
+        {
+            "Silver Ingot"=>20810,"Alumina Salts"=>22610,"Battledance Materia III"=>20215,
+            "Thavnairian Mist"=>20661,"Atma of the Lion"=>26029,"Alexandrite"=>21290,
+            "Radz-at-Han Quenching Oil"=>22636,_=>0
+        };
+        if(icon!=0 && Textures!=null)
+        {
+            try
+            {
+                if(!icons.TryGetValue(icon,out var shared))
+                    icons[icon]=shared=Textures.GetFromGameIcon(new GameIconLookup(icon));
+                if(shared?.TryGetWrap(out var wrap,out _)==true)
+                {
+                    ImGui.GetWindowDrawList().AddImage(wrap.Handle,At(x,cy-9),At(x+18,cy+9));
+                    return;
+                }
+            }
+            catch(Exception) { icons[icon]=null; }
+        }
+        Star(x+9,cy,8);
+    }
+
+    private float Requirements(Entry row,float x,float y,float w,bool step)
+    {
+        float h=Math.Max(24,RowHeight-4);
         for(int i=0;i<row.Items.Count;i++)
         {
-            ImGui.PushID(90000+i);
             var item=row.Items[i];
-            Box(x,y,w,33,0x131724);
-            Label(x+22,y+16,item.Name+" · "+item.Quality,Dim,13,w-118);
-            Label(x+w-88,y+16,"× "+item.Qty,White,13);
-            if(editing&&Button("•••",x+w-44,y+2,37))
+            float cy=y+h/2;
+            float left=x+3+(step?(Narrow?10:Medium?16:30):10)+(editing?0:17+Gap);
+            if(step)left+=Narrow?21:26;
+            float right=x+w-(Medium?6:11);
+            bool goal=item.Quality=="Stufe";
+            ImGui.PushID(90000+i);
+            try
             {
-                Target(row,row,2,item.Quality=="Stufe"?"goal":"material");
-                index=i; name=item.Name; quantity=item.Qty;
-                quality=Math.Max(0,Array.IndexOf(Qualities,item.Quality));
+                Box(x,y,w,h,0x131724);
+                if(editing)
+                {
+                    right-=40;
+                    if(Button("•••",right,y,40,0,h))
+                    {
+                        Target(row,row,2,goal?"goal":"material");
+                        index=i; name=item.Name; quantity=item.Qty;
+                        quality=Math.Max(0,Array.IndexOf(Qualities,item.Quality));
+                    }
+                    right-=Gap;
+                }
+                if(!editing && item.Have is int have)
+                    right-=Meter(right,cy,have,item.Qty,right-left-176)+Gap;
+                else
+                {
+                    string amount=goal?"Stufe "+item.Qty:!editing && item.Name=="Radz-at-Han Quenching Oil"
+                        ?"? / "+item.Qty:"× "+item.Qty;
+                    float label=Length(amount)+2;
+                    Label(right-label,cy,amount,White,13,label,true,1);
+                    right-=label+Gap;
+                }
+                if(!goal)
+                {
+                    MaterialIcon(item.Name,left,cy);
+                    left+=24;
+                }
+                float qualitySpace=goal?0:Length(item.Quality,12)+10;
+                float room=right-left-qualitySpace;
+                Label(left,cy,item.Name,White,13,room);
+                if(!goal)Label(left+Math.Min(room,Length(item.Name))+8,cy,item.Quality,Dim,12);
+                if(Length(item.Name)>room && ImGui.IsWindowHovered() &&
+                    ImGui.IsMouseHoveringRect(At(left,y),At(right,y+h)))ImGui.SetTooltip(item.Name);
             }
-            ImGui.PopID();
-            y+=34;
+            finally{ImGui.PopID();}
+            y+=h+1;
         }
         return y;
     }
@@ -247,11 +300,16 @@ internal sealed partial class Mix
             l+=Narrow?21:26;
         }
         Label(l,cy,row.Name,over?0xdfcafa:White,13,r-l,phase);
-        if(Delayed(row,over)&&(!phase||Length(row.Name)>r-l))
+        // Name and right-hand controls have priority. Notes only use remaining width.
+        float start=l+Length(row.Name)+14;
+        bool hasNote=!string.IsNullOrWhiteSpace(row.Note);
+        bool clipped=hasNote && Length(row.Note,12)>r-start;
+        if(hasNote && r-start>=20)Label(start,cy,row.Note,Dim,12,r-start);
+        if(Delayed(row,over)&&(Length(row.Name)>r-l||hasNote&&(notes||clipped)))
         {
             ImGui.BeginTooltip();
             ImGui.PushTextWrapPos(270*scale);
-            ImGui.TextUnformatted(row.Name+(notes&&row.Note!=""?"\n"+row.Note:""));
+            ImGui.TextUnformatted(row.Name+(hasNote?"\n"+row.Note:""));
             ImGui.PopTextWrapPos();ImGui.EndTooltip();
         }
     }
@@ -266,7 +324,7 @@ internal sealed partial class Mix
         {
             float cy=y+RowHeight*.5f;
             Box(0,y,w,RowHeight,0x181c2a);
-            Star(21,cy,8);
+            MaterialIcon(title,12,cy);
             float end=w-11;
             if(have is int a)
             {

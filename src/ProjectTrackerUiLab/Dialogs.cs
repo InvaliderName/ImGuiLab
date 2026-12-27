@@ -100,7 +100,7 @@ internal sealed partial class Mix
         float h=page switch
         {
             "group"=>list+230,"settings"=>248,"extensions"=>271,"actions"=>level==1?193:194,
-            "change" or "step"=>level==1&&page=="change"?194:262,
+            "change" or "step" or "phase"=>262,"instance"=>186,
             "material" or "item" or "goal"=>304,"info"=>264,"presets"=>183,_=>178
         };
         bool visible=true;
@@ -193,11 +193,11 @@ internal sealed partial class Mix
                 if(Hit("sidebar",0,112,w,29,out _)){sidebar=!sidebar;panel=false;}
                 Tick(0,126,sidebar);Label(26,126,"Gruppen als Seitenleiste statt Popover");
                 if(Hit("notes",0,146,w,29,out _))notes=!notes;
-                Tick(0,160,notes);Label(26,160,"Notizen im Step-Hinweis");
+                Tick(0,160,notes);Label(26,160,"Notizen im Zeilenhinweis");
                 if(Button("Fertig",0,194,71,Accent))page="";
                 return;
             case "actions":
-                if(Button("Umbenennen",0,52,112,Soft))Open("change");
+                if(Button("Bearbeiten",0,52,112,Soft))Open("change");
                 if(Button("Gruppe",120,52,82,Soft))ShowGroup();
                 if(level==1)
                 {
@@ -209,14 +209,14 @@ internal sealed partial class Mix
                 if(Button("+ Ziel",86,119,78,Soft)){name="Paladin";quantity=50;Open("goal");}
                 return;
             case "instance":case "phase":case "step":case "change":
-                bool desc=page=="step"||page=="change"&&level==2;
+                bool desc=page!="instance";
                 if(page is "phase" or "instance")Extra(52);
                 Input("Name",page is "phase" or "instance"?76:60,w,ref name);
-                if(desc)Input("Notiz",127,w,ref note);
-                if(Save(desc?190:page is "phase" or "instance"?124:110)&&name.Trim().Length>0)
+                if(desc)Input("Notiz",page=="phase"?140:127,w,ref note);
+                if(Save(desc?192:124)&&name.Trim().Length>0)
                 {
                     if(page=="instance"){jobs.Add(new(name));Choose(jobs.Count-1);Job.Open=true;}
-                    else if(page=="phase"){target.Rows.Add(new(name){Open=true});target.Open=true;}
+                    else if(page=="phase"){target.Rows.Add(new(name,note){Open=true});target.Open=true;}
                     else if(page=="step"){target.Rows.Add(new(name,note));target.Open=true;}
                     else {target.Name=name;if(desc)target.Note=note;}
                     page="";
@@ -234,7 +234,9 @@ internal sealed partial class Mix
                 }
                 if(Save(218)&&name.Trim().Length>0)
                 {
-                    var item=(name,Math.Max(1,quantity),page=="goal"?"Stufe":Qualities[quality]);
+                    int? have=index>=0 && target.Items[index].Name==name && target.Items[index].Qty==quantity
+                        ?target.Items[index].Have:null;
+                    var item=(name,Math.Max(1,quantity),page=="goal"?"Stufe":Qualities[quality],have);
                     if(index<0)target.Items.Add(item);else target.Items[index]=item;
                     target.Open=true;page="";
                 }

@@ -2,7 +2,7 @@
   <PropertyGroup>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>0.2.0.0</Version>
+    <Version>0.2.0.1</Version>
     <Author>InvaliderName</Author>
     <Name>Project Tracker UI Lab</Name>
     <Punchline>Native UI preview with sample data. Open with /ptui.</Punchline>

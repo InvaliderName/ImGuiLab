@@ -12,7 +12,7 @@ internal sealed partial class Mix
         public int Group=group;
         public bool Done,Open;
         public List<Entry> Rows=[];
-        public List<(string Name,int Qty,string Quality)> Items=[];
+        public List<(string Name,int Qty,string Quality,int? Have)> Items=[];
         public int Count=>Rows.Count(x=>x.Complete);
         public bool Complete=>Rows.Count==0?Done:Rows.All(x=>x.Complete);
         public Entry Copy()
@@ -25,8 +25,8 @@ internal sealed partial class Mix
     }
 
     private static readonly (string Name,int? Stock,int Need)[] Stock=[
-        ("Alexandrite",16,40),("Alumina Salts",3,6),("Atma of the Lion",1,8),
-        ("Rad-z-at-Han Quenching Oil",null,7),("Thavnairian Mist",6,6)];
+        ("Alexandrite",16,40),("Alumina Salts",3,6),("Atma of the Lion",1,8),("Battledance Materia III",0,2),
+        ("Radz-at-Han Quenching Oil",null,7),("Silver Ingot",60,120),("Thavnairian Mist",6,6)];
     private static List<Entry> Sample()
     {
         string[] phases=["Zodiac","Zenith","Atma","Animus","Novus","Nexus","Zodiac Braves","Zodiac Zeta"];
@@ -66,10 +66,21 @@ internal sealed partial class Mix
                     phase.Rows.Add(new(steps[p][k],p==2?areas[k]:"",++g)
                     { Done=p<cleared[j] || j==1 && p==2 && k==0 });
             }
-            job.Rows[0].Rows[0].Items.Add(("Battledance Materia III",2,"Any"));
-            job.Rows[0].Rows[8].Items.Add((Stock[3].Name,1,"Any"));
-            job.Rows[1].Rows[0].Items.Add((Stock[4].Name,3,"Any"));
         }
+        // Explicit display values only. No distribution or inventory lookup.
+        var warrior=sample[1].Rows;
+        warrior[0].Note="Die restlichen Barren für später aufheben.";
+        warrior[0].Items.Add(("Silver Ingot",20,"NQ",10));
+        warrior[0].Rows[0].Items.Add(("Silver Ingot",100,"NQ",50));
+        warrior[0].Rows[0].Items.Add(("Battledance Materia III",2,"Any",0));
+        warrior[0].Rows[8].Items.Add(("Radz-at-Han Quenching Oil",7,"Any",null));
+        sample[0].Rows[1].Rows[0].Items.Add(("Thavnairian Mist",3,"Any",3));
+        warrior[1].Rows[0].Items.Add(("Thavnairian Mist",3,"Any",3));
+        warrior[2].Note="FATEs mit ausgerüsteter Zenith-Waffe";
+        warrior[2].Rows[0].Items.Add(("Atma of the Lion",8,"Any",1));
+        warrior[4].Items.Add(("Alexandrite",40,"Any",16));
+        warrior[4].Rows[2].Note="Zuerst die gewünschte Verteilung der Attribute prüfen und danach die Materia in der richtigen Reihenfolge einsetzen. Noch fehlende Stücke besorgen.";
+        warrior[6].Items.Add(("Alumina Salts",6,"Any",3));
         return sample;
     }
     private List<Entry> jobs=Sample(), backup=[];

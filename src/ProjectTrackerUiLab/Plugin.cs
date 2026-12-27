@@ -9,8 +9,9 @@ public sealed class Plugin : IDalamudPlugin
     private readonly IDalamudPluginInterface host;
     private readonly ICommandManager commands;
     private readonly Mix preview = new();
-    public Plugin(IDalamudPluginInterface host, ICommandManager commands)
+    public Plugin(IDalamudPluginInterface host, ICommandManager commands, ITextureProvider textures)
     {
+        preview.Textures=textures;
         this.host = host;
         this.commands = commands;
         if (!commands.AddHandler("/ptui", new CommandInfo((_, _) => Open()) { HelpMessage = "Project Tracker UI Lab" }))

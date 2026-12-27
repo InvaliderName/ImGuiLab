@@ -1,10 +1,23 @@
-# ImGuiLab · Mix 0.2.0.0
+# ImGuiLab · Mix 0.2.0.1
 
 Eigenständige native Designprobe für Dalamud API 15. Unter /xlsettings → Experimental → Custom Plugin Repositories die bestehende Adresse aktivieren und unter /xlplugins **Project Tracker UI Lab** installieren oder aktualisieren.
 
     https://github.com/InvaliderName/ImGuiLab/releases/latest/download/repo.json
 
 Öffnen mit **/ptui**. Kein Zugriff auf Projekte, Spielerdaten, Konfiguration oder Inventar. Keine Speicherung durch das Plugin. Beim Neuladen oder nach bestätigtem Zurücksetzen erscheint wieder das Beispiel. Das echte Tracker-Plugin wird nicht benötigt.
+
+## Feinschliff 0.2.0.1
+
+Die Grundgestaltung aus 0.2.0.0 ist nutzerseitig freigegeben. Die folgenden Details warten auf visuelle Prüfung. Alle Ansichten verwenden dieselbe Zeile. Nach Name und rechtem Aktions- bzw. Fortschrittsbereich bleibt die Restbreite für die dezente Notiz. Kein Platzhalter, keine eigene Zeile. Unter 20 verfügbaren logischen Pixeln bleibt die Notiz ausschließlich im Hinweis. Auch bei deaktivierten Notizhinweisen bleiben gekürzte Texte beim Verweilen über dem Namen lesbar. Im Projekt- und Vorlageneditor über ••• → Bearbeiten den Namen und die Notiz ändern.
+
+Die HTML-Funktion draw zeigte im aufgeklappten Step nur den Detailtext, materials nur die Übersicht. Die zusätzliche Zeile mit schwacher Beschriftung und isoliertem × in Board.Requirements war ein Lab-Platzhalter für die fehlende Baumansicht. Die neue Zeile folgt der Einrückung des zugehörigen Elements, mit 18-Pixel-Icon, hellem Namen, dezenter Qualität und rechts dem Bestand im Verhältnis zur jeweiligen Menge. Im Editor steht die Menge direkt vor •••. Zeilenhöhe 24 bis 34 logische Pixel je Dichte. Im Spiel werden nur die sieben festen Icon-Nummern über den Dalamud-Texturdienst geladen. Bei fehlender Textur oder freier Eingabe bleibt der Stern. Die Schreibweise Radz-at-Han Quenching Oil folgt dem englischen Item-Eintrag.
+
+### Prüfpunkte nach /ptui oder Zurücksetzen
+
+- Warrior → Atma mit Phasennotiz und Gebietsnotizen an den Steps. Phasen und Steps einklappen. Warrior → Novus → Infuse Sphere Scroll using Materia für langen Namen und lange Notiz. Fenster verkleinern, Namen überfahren und mit beiden Editoren vergleichen.
+- Warrior → Zodiac zeigt nur 20 Silver Ingot auf Phasenebene (10 vorhanden). Weapon + Materia zeigt die zugeordneten 100 (50 vorhanden) sowie 0/2 Battledance Materia III. Materialien zeigt 60/120 Silver Ingot. Oil hat unbekannten Bestand.
+- Warrior → Zenith → Combine hat keine Notizen und enthält alle drei Thavnairian Mist dieser Phase. Bei Paladin ebenfalls drei. Die Übersicht zeigt 6/6. Unter Warrior → Novus liegen 16/40 Alexandrite direkt in der Phase, unter Zodiac Braves 3/6 Alumina Salts.
+- Die Zuordnungen sind statische Beispiele, keine Anleitung für das Relic. Die Übersicht bleibt auch nach temporären Änderungen fest. Neue oder mengenmäßig geänderte Testzeilen haben keinen berechneten Bestand. Lokal geprüft wurden der Startzustand, die Rückkehr aus dem Entwurf, Reset und die Summen aller sieben Materialbeispiele gegen die Übersicht. Keine Ingame-Prüfung durch Work.
 
 ## Vergleich
 
@@ -16,7 +29,7 @@ Einzige Vorlage ist der Anhang **Project-Tracker-Mix(2).html**, 24 194 Bytes, SH
 4. Bearbeiten oder Vorlagen → Vorlage bearbeiten. Beide verwenden dieselben Beispieldaten. G-Nummer öffnet die Zuordnung mit Mitgliedern, unabhängig, bestehender oder neuer Gruppe. Keine Synchronisierung. Über ••• bearbeiten, Step ergänzen oder entfernen. Abbrechen stellt die Kopie wieder her, Übernehmen behält nur den Sitzungsstand.
 5. Einstellungen oder Dichte im Fußbereich öffnen. Komfortabel, Kompakt und Dicht nutzen 38, 32 und 26 logische Pixel für Steps. Diagnose zeigt nur Erläuterungen. Zurücksetzen fragt nach.
 
-### Ergänzungen ohne gestalterische Freigabe
+### Ergänzungen zur ursprünglichen HTML-Referenz
 
 - Einstellungen → Weitere Optionen · Entwurf zeigt Hybrid, Hierarchy (durchgehende Liste) und Sections (ab 880 verfügbaren Einheiten zwei Spalten), Auswahl der Seitenleiste und Step-Hinweise. Bei wenig Platz füllt die Seitenleiste vorübergehend den Arbeitsbereich. Mit × zurück. Der Standard ist der zentrierte Gruppendialog der HTML.
 - Im Editor unter Ansicht eine Instanz oder eine Phase für die gewählte Instanz ergänzen. In den Zusatzlayouts zuerst den Instanzkopf anklicken. Auf Phase oder Step über ••• ein Item oder Jobziel hinzufügen. Unter Warrior → Zodiac → Weapon + Materia den Step öffnen, an der Materia über ••• Menge bzw. Qualität bearbeiten. Die Zusatzanforderungen sind reine Beispiele. Es gibt keine fachlichen Berechnungen, Validierung oder echten Suchkataloge.
