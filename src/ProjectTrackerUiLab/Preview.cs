@@ -3,7 +3,7 @@ using Dalamud.Bindings.ImGui;
 
 namespace ProjectTrackerUiLab;
 
-internal sealed class Preview
+internal sealed partial class Preview
 {
     internal bool Visible = true;
     private static readonly string[] Jobs = ["Paladin","Warrior","Dragoon","Monk","Ninja","Bard","Black Mage","Summoner","White Mage","Scholar"];
@@ -79,12 +79,12 @@ internal sealed class Preview
         Text(ImGui.GetCursorScreenPos(),5,3,s,color,size,Width-8);
         Gap(size+6);
     }
-    private int page=1, job, phase, step=2;
+    private int page=0, job, phase, step=2;
     private readonly int[] extra=new int[3];
     private int Level=>phase<0?0:step<0?1:2;
     private bool panel=true, members, german=true, links=true;
     private string search="",filter="";
-    private readonly HashSet<int> expanded=[0];
+    private HashSet<int> expanded=[0];
     private readonly Dictionary<(int Job,int Phase,int Step),int> assigned=[];
     private readonly Stack<(Dictionary<(int Job,int Phase,int Step),int> Values,int[] Extra)> undo=[];
     private enum Mode { Popover, Sidebar, Direct }
@@ -206,8 +206,8 @@ internal sealed class Preview
         try
         {
             ImGui.SetNextWindowSize(V(1170,790),ImGuiCond.FirstUseEver);
-            ImGui.SetNextWindowSizeConstraints(V(690,490),new Vector2(10000));
-            bool show=ImGui.Begin("Project Tracker UI Lab###PTUILab",ref Visible,ImGuiWindowFlags.NoScrollbar|ImGuiWindowFlags.NoSavedSettings);
+            ImGui.SetNextWindowSizeConstraints(V(470,320),new Vector2(10000));
+            bool show=ImGui.Begin("Project Tracker UI Lab###PTUILab",ref Visible,ImGuiWindowFlags.NoSavedSettings);
             try { if(show) Body(); } finally { ImGui.End(); }
         }
         finally { ImGui.PopStyleVar(6);ImGui.PopStyleColor(colors.Length); }
@@ -215,44 +215,25 @@ internal sealed class Preview
 
     private void Body()
     {
-        string[] tabs=["Projects","Presets","Settings","Diagnostics"];
+        string[] tabs=[T("Projekte","Projects"),T("Vorlagen","Presets"),T("Einstellungen","Settings"),T("Diagnose","Diagnostics")];
         for(int i=0;i<tabs.Length;i++)
         {
-            if(i>0)Same();
-            if(Button("tab"+i,tabs[i],i==3?107:85,i==page)){page=i;CancelPick();}
+            if(i>0) Same(3);
+            float width=Math.Min(ImGui.CalcTextSize(tabs[i]).X/Scale+24,(ImGui.GetWindowWidth()/Scale-42)/4);
+            if(Tab("tab"+i,tabs[i],width,i==page)){page=i;CancelPick();}
         }
-        Same(14); Label("UI LAB   /   "+T("Beispieldaten","Sample data"),Violet,12);
         Gap();
-        var pos=ImGui.GetCursorScreenPos();float w=Width;
-        Box(pos,w,76,0x242039,0x403556,10);
-        Vector2 center=pos+V(40,38);
-        ImGui.GetWindowDrawList().AddCircle(center,21*Scale,Ink(Purple),32);
-        for(int x=-1;x<=1;x+=2)for(int y=-1;y<=1;y+=2)
-        {
-            Line(center,0,23*y,6*x,6*y,Violet);
-            Line(center,6*x,6*y,17*x,0,Violet);
-            Line(center,4*x,4*y,14*x,14*y,Purple);
-        }
-        Text(pos,79,14,page switch{0=>"PROJECTS",1=>T("VORLAGENEDITOR","PRESET EDITOR"),_=>"PROJECT TRACKER"},Violet,12);
-        Text(pos,78,33,page<2?"Zodiac Relic":tabs[page],White,22,240,true);
-        if(w>1000)
-        {
-            float[] points=[50,23,41,12,43,29,60];
-            for(int i=0;i<points.Length;i++)
-            {
-                float x=w*.44f+i*30;
-                if(i>0)Line(pos,x-30,points[i-1],x,points[i],0x43385d);
-                Box(pos+V(x-2,points[i]-2),4,4,0x81699e);
-            }
-        }
-        if(page<2) Text(pos,w-321,31,T("10 Instanzen  /  80 Phasen  /  530 Steps","10 instances  /  80 phases  /  530 steps"),Muted,13,316);
-        Gap(76);Gap();
-        if(page>=2){Info();return;}
+        if(page==0){Sections();return;}
+        if(page==2){SettingsPreview();return;}
+        if(page==3){Info();return;}
+        Label("Zodiac Relic",White,18);
         if(page==1&&mode==Mode.Direct) DirectBar();
+        float w=Width;
         bool side=page==1&&panel&&mode==Mode.Sidebar;
         float rail=w>1040?164:w>890?125:0;
+        
         float right=side?Math.Clamp(w*.31f,282,382):0;
-        float h=Height-43;
+        float h=Math.Max(230,Height-43);
         if(rail>0)
         {
             Child("instances",rail,h,InstanceList);
@@ -393,7 +374,7 @@ internal sealed class Preview
     private void Row(int p,int s,bool open)
     {
         bool head=s<0,edit=page==1,sel=edit&&panel&&phase==p&&step==s&&(mode!=Mode.Direct||origin==(job,p,s));
-        float w=Width,h=head?41:36;
+        float w=Width,h=head?34:28;
         bool hit=Hit($"node{p}/{s}",w,h,out var at,out var hot);
         if(edit&&(ImGui.IsItemClicked(ImGuiMouseButton.Right)||(hit&&(!head||ImGui.GetMousePos().X>=at.X+(w-105)*Scale))))Select(p,s);
         else if(hit&&head&&!expanded.Remove(p))expanded.Add(p);
@@ -404,21 +385,21 @@ internal sealed class Preview
             float d=4;
             if(open)
             {
-                Line(at,13,20-d/2,18,20+d/2,Violet,1.6f);
-                Line(at,18,20+d/2,23,20-d/2,Violet,1.6f);
+                Line(at,13,17-d/2,18,17+d/2,Violet,1.6f);
+                Line(at,18,17+d/2,23,17-d/2,Violet,1.6f);
             }
             else
             {
-                Line(at,16,16,20,20,Violet,1.6f);
-                Line(at,20,20,16,24,Violet,1.6f);
+                Line(at,16,13,20,17,Violet,1.6f);
+                Line(at,20,17,16,21,Violet,1.6f);
             }
-            Text(at,33,12,Phases[p],White,15,w-(w>400?215:140),true);
-            if(w>400)Text(at,w-174,14,Steps[p].Length+" Steps",Muted,12);
+            Text(at,33,9,Phases[p],White,15,w-(w>400?215:140),true);
+            if(w>400)Text(at,w-174,10,Steps[p].Length+" Steps",Muted,12);
         }
         else
         {
-            Text(at,17,12,(s+1).ToString("00"),Violet,12);
-            Text(at,47,10,Steps[p][s],White,14,w-150);
+            Text(at,17,7,(s+1).ToString("00"),Violet,12);
+            Text(at,47,7,Steps[p][s],White,14,w-150);
         }
         if(edit)Badge(at+V(w-99,(h-25)/2),91,p,s);
         else
@@ -505,7 +486,7 @@ internal sealed class Preview
     }
     private void Info()
     {
-        Label(page==2?"APPEARANCE":"UI LAB   /   0.1.0.0",Violet);
+        Label(page==2?"APPEARANCE":"UI LAB   /   0.1.1.0",Violet);
         if(page==2)
         {
             Label(T("Gruppenverwaltung","Group management"),White,15);

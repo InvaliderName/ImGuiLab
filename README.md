@@ -12,9 +12,15 @@ Im Plugin-Installer **Project Tracker UI Lab** installieren. Mit `/ptui` öffnen
 
 Der Index verweist für Installation und Updates auf das jeweils veröffentlichte versionsgebundene ZIP. Weitere Veröffentlichungen nur nach Freigabe über den manuellen Workflow auf main mit der exakten Versionsnummer.
 
+## UI Refinement · 0.1.1.0
+
+Öffnen mit /ptui. Projektseite mit zehn Beispielen. Bei etwa 1050 und 1450 logischen Pixeln feste Spalten und bisherige Zeilen vergleichen, Paladin und Monk auf-/zuklappen. Reihenfolge links 1/3/5 und rechts 2/4/6, gemeinsamer Scrollbereich. Unter 960 Inhaltspixeln eine Spalte. Bei schmalem Fenster bis Scholar scrollen.
+
+Settings in Deutsch und Englisch prüfen. Die Optionen für Navigation, eigene Fenster und Wiederherstellung nacheinander einschalten, wieder deaktivieren und gespeicherte Haken prüfen. Ebenso Symbole und Unteroptionen prüfen. Reine Darstellungsvorschau, Auswahl nur lokal im Tab, keine echte Navigation oder persistierte Einstellung. Die ältere Preset-Demo ist kein Teil dieser Freigabe. Keine manuellen Tests durch Work. Lokale Kompilierung und Paketprüfung erfolgreich.
+
 ## Versuch 01 · Zuordnungen
 
-Unter Settings → Appearance → Gruppenverwaltung oder unten in Presets wechseln. Eine Instanz, Phase oder einen Step über das Gruppenfeld wählen. Die Vorschau arbeitet im Arbeitsspeicher. Beim Entladen endet die Sitzung.
+Unten in Presets wechseln. Eine Instanz, Phase oder einen Step über das Gruppenfeld wählen. Die Vorschau arbeitet im Arbeitsspeicher. Beim Entladen endet die Sitzung.
 
 - A · Popover öffnet die Gruppenliste am Mauszeiger. Außerhalb klicken schließt sie.
 - B · Seitenleiste bleibt rechts geöffnet. Gruppen suchen, Mitglieder anzeigen oder Zuordnung ändern.
