@@ -8,7 +8,7 @@ public sealed class Plugin : IDalamudPlugin
 {
     private readonly IDalamudPluginInterface host;
     private readonly ICommandManager commands;
-    private readonly Preview preview = new();
+    private readonly Mix preview = new();
     public Plugin(IDalamudPluginInterface host, ICommandManager commands)
     {
         this.host = host;

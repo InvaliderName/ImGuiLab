@@ -1,40 +1,36 @@
-# ImGuiLab
+# ImGuiLab · Mix 0.2.0.0
 
-Eigenständiges Labor für native Dalamud-Oberflächen. Der erste Versuch ist der Project Tracker UI Lab Vorlageneditor mit synthetischen Beispielen. Das Labor lädt keine produktiven Daten. Kein Zugriff auf Projekte, Inventar, Spielzustand oder andere Plugins. Die bisherigen öffentlich eingecheckten Lab-Dateien im Tracker bleiben separat.
+Eigenständige native Designprobe für Dalamud API 15. Unter /xlsettings → Experimental → Custom Plugin Repositories die bestehende Adresse aktivieren und unter /xlplugins **Project Tracker UI Lab** installieren oder aktualisieren.
 
-## Start
+    https://github.com/InvaliderName/ImGuiLab/releases/latest/download/repo.json
 
-In Dalamud unter Settings → Experimental → Custom Plugin Repositories diesen Link hinzufügen und aktivieren:
+Öffnen mit **/ptui**. Kein Zugriff auf Projekte, Spielerdaten, Konfiguration oder Inventar. Keine Speicherung durch das Plugin. Beim Neuladen oder nach bestätigtem Zurücksetzen erscheint wieder das Beispiel. Das echte Tracker-Plugin wird nicht benötigt.
 
-`https://github.com/InvaliderName/ImGuiLab/releases/latest/download/repo.json`
+## Vergleich
 
-Im Plugin-Installer **Project Tracker UI Lab** installieren. Mit `/ptui` öffnen. Das Lab ist unabhängig vom Project Tracker und kann parallel laufen. Vorher gegebenenfalls die lokale Dev-Kopie des Labs deaktivieren.
+Einzige Vorlage ist der Anhang **Project-Tracker-Mix(2).html**, 24 194 Bytes, SHA-256 FB064DA615CB723090EEB332242551BC840E4B08ADCB4E119CE111EC646C5EF5. HTML, CSS und JavaScript vollständig gelesen. In Edge bei 600, 1050 und 1420 × 770 sowie Editor, Gruppendialog, Einstellungen und Materialliste bei 980 × 600 betrachtet. Für den Vergleich die Breite der inneren App heranziehen. Die HTML hat Seitenränder und endet bei 1250 px. Im Spiel kann das Fenster frei weiter wachsen.
 
-Der Index verweist für Installation und Updates auf das jeweils veröffentlichte versionsgebundene ZIP. Weitere Veröffentlichungen nur nach Freigabe über den manuellen Workflow auf main mit der exakten Versionsnummer.
+1. Hybrid, Kompakt. Warrior / Ragnarok, 2 von 8, Atma geöffnet, Lion erledigt. Projekt 28 von 80, 35 %. Die zehn Jobs, Waffen, acht Phasen, 53 Steps pro Job sowie Atma-Orte und fünf Materialzeilen stammen aus der Vorlage.
+2. Links Instanz wechseln, Trenner ziehen oder doppelklicken. Bei höchstens 660 logischen Pixeln oben horizontal scrollen. Bei höchstens 850 entfallen Emblem und Step-Gesamtsumme. Sternbild erst oberhalb von 930. Im schmalen Modus bleiben an den Phasen die Zahlen ohne Balken.
+3. Checkbox und Pfeil getrennt klicken, Step-Notiz durch kurzes Verweilen prüfen. Suche etwa nach Lion oder Outer La Noscea. Ansicht öffnet oder schließt Phasen. Materialien nach Fehlmenge sortieren, fehlende filtern. Das Öl hat unbekannten Bestand.
+4. Bearbeiten oder Vorlagen → Vorlage bearbeiten. Beide verwenden dieselben Beispieldaten. G-Nummer öffnet die Zuordnung mit Mitgliedern, unabhängig, bestehender oder neuer Gruppe. Keine Synchronisierung. Über ••• bearbeiten, Step ergänzen oder entfernen. Abbrechen stellt die Kopie wieder her, Übernehmen behält nur den Sitzungsstand.
+5. Einstellungen oder Dichte im Fußbereich öffnen. Komfortabel, Kompakt und Dicht nutzen 38, 32 und 26 logische Pixel für Steps. Diagnose zeigt nur Erläuterungen. Zurücksetzen fragt nach.
 
-## UI Refinement · 0.1.1.0
+### Ergänzungen ohne gestalterische Freigabe
 
-Öffnen mit /ptui. Projektseite mit zehn Beispielen. Bei etwa 1050 und 1450 logischen Pixeln feste Spalten und bisherige Zeilen vergleichen, Paladin und Monk auf-/zuklappen. Reihenfolge links 1/3/5 und rechts 2/4/6, gemeinsamer Scrollbereich. Unter 960 Inhaltspixeln eine Spalte. Bei schmalem Fenster bis Scholar scrollen.
+- Einstellungen → Weitere Optionen · Entwurf zeigt Hybrid, Hierarchy (durchgehende Liste) und Sections (ab 880 verfügbaren Einheiten zwei Spalten), Auswahl der Seitenleiste und Step-Hinweise. Bei wenig Platz füllt die Seitenleiste vorübergehend den Arbeitsbereich. Mit × zurück. Der Standard ist der zentrierte Gruppendialog der HTML.
+- Im Editor unter Ansicht eine Instanz oder eine Phase für die gewählte Instanz ergänzen. In den Zusatzlayouts zuerst den Instanzkopf anklicken. Auf Phase oder Step über ••• ein Item oder Jobziel hinzufügen. Unter Warrior → Zodiac → Weapon + Materia den Step öffnen, an der Materia über ••• Menge bzw. Qualität bearbeiten. Die Zusatzanforderungen sind reine Beispiele. Es gibt keine fachlichen Berechnungen, Validierung oder echten Suchkataloge.
 
-Settings in Deutsch und Englisch prüfen. Die Optionen für Navigation, eigene Fenster und Wiederherstellung nacheinander einschalten, wieder deaktivieren und gespeicherte Haken prüfen. Ebenso Symbole und Unteroptionen prüfen. Reine Darstellungsvorschau, Auswahl nur lokal im Tab, keine echte Navigation oder persistierte Einstellung. Die ältere Preset-Demo ist kein Teil dieser Freigabe. Keine manuellen Tests durch Work. Lokale Kompilierung und Paketprüfung erfolgreich.
+## Neubau und Grenzen
 
-## Versuch 01 · Zuordnungen
+Der alte Zustand ist unter 5df27b5 erreichbar. Preview.cs und Refinement.cs einschließlich aller bisherigen Renderer und Varianten wurden entfernt. Geblieben sind Plugin-Lebenszyklus, /ptui, Projektdatei und Paketweg. Sample.cs enthält nur die temporäre Beispielstruktur. Mix, Canvas, Board und Dialogs sind neu. ImDrawList zeichnet die Flächen und Texte, 17 × 17 große Häkchen, Pfeile, Stern und Balken. Eigene Trefferflächen trennen Aufklappen und Abhaken. Native Child-Fenster, Eingabefelder, Combos und Popups übernehmen Scrollen, Texteingabe und Fokus. Kein WebView und keine Bildkopie.
 
-Unten in Presets wechseln. Eine Instanz, Phase oder einen Step über das Gruppenfeld wählen. Die Vorschau arbeitet im Arbeitsspeicher. Beim Entladen endet die Sitzung.
+| Element und Ziel | Umsetzung laut Code und Grund | Alternative und Aufwand |
+|---|---|---|
+| Integrierte Checkboxen und Pfeile | Eigene Linien und Rechtecke statt vom Widget-Rahmen abhängiger Maße. Keine rechte Ersatzposition. | Kein bekannter technischer Hinderungsgrund. Ingame Ausrichtung prüfen. |
+| Segoe UI und CSS-Gewichte | Aktiver Dalamud-Font, Größen pro Element, zweiter leicht versetzter Textzug für Betonung. Andere Laufweiten möglich. | Eigener Fontatlas mit mehreren Schnitten, mittlerer Aufwand. |
+| Kopf und Sterne | Vektorzeichnung, ruhige einfarbige Grundfläche. Maskierung, Schatten, exakte Verläufe und Drehanimation bewusst ausgelassen. | Weitere DrawList-Geometrie und zeitabhängige Interpolation, mittlerer Aufwand. |
+| Suchfeld, Auswahl und Dialoge | Native Felder, Komboboxpfeile und modale Fenster. Tastaturfokus, Scrollbalken, Dialoghöhe und Umbruch können vom Browser abweichen. Gruppen-Popover wie das HTML-dialog zentriert. | Eigene Auswahlfelder und exaktes Textmaß pro Dialog, mittlerer Aufwand. |
+| Mediengrenzen und Größen | Fensterinhalt relativ zur nativen Zeilenhöhe statt Browser-Viewport. Kopf und Fuß bleiben sichtbar. Bei sehr schmaler Breite umbrechende Werkzeuge. | Exakte Anpassung nach Vergleich bei konkreter Skalierung, geringer bis mittlerer Aufwand. |
 
-- A · Popover öffnet die Gruppenliste am Mauszeiger. Außerhalb klicken schließt sie.
-- B · Seitenleiste bleibt rechts geöffnet. Gruppen suchen, Mitglieder anzeigen oder Zuordnung ändern.
-- C · Direktwahl merkt sich die Quelle über Instanzwechsel hinweg. Ziel derselben Ebene wählen und bestätigen. Die Quelle übernimmt die Zielgruppe. Bei freiem Ziel und gruppierter Quelle tritt das Ziel der Quellgruppe bei. Zwei freie Elemente bilden eine neue Gruppe. Phasen über das Gruppenfeld wählen, der Name klappt sie auf.
-
-Gruppenwechsel in A und B wirken sofort in der Vorschau. Rückgängig nimmt die letzte Änderung zurück. Reset setzt die Zuordnungen zurück. Mitgliederzahlen sind simuliert, Gruppenbezeichnungen bleiben exemplarisch. Keine echte Synchronisierung oder Fortschrittsberechnung.
-
-## Build und Test
-
-.NET 10 und Dalamud API 15. Unter Windows im Repository:
-
-```powershell
-dotnet build src/ProjectTrackerUiLab -c Release -o artifacts/UiLab
-./build/UiLab.ps1
-```
-
-Der Paketcheck prüft Assembly, Versionsnummer, Dateiliste und Manifest. Der lokale native ImGui-Test renderte vier Tabs in drei Modi bei 700, 1050, 1170 und 1450 Pixeln mit einer Testschrift. Geprüft wurden auch die Richtung des Gruppenwechsels, ungleiche Ebenen, zwei freie Steps und Rückgängig. Ingame offen sind Schrift und Skalierung, Popover-Position, Umschalten zwischen Instanzen sowie paralleles Laden mit dem Tracker.
+Keine nachgewiesene allgemeine ImGui-Grenze für die Zeilenintegration. Unterschiede in der tatsächlichen Darstellung bleiben bis zur Nutzerprüfung offen. Lokaler Roslyn-Check gegen API 15.0.5.0 einschließlich Prüfung des Anfangszustands, Abbruchkopie und Reset. Keine Ingame-Prüfung durch Work. Der maßgebliche Release-Build läuft in GitHub Actions mit .NET 10 und prüft Assembly, Archiv und Repo-Manifest.
