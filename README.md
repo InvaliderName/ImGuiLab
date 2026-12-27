@@ -53,3 +53,9 @@ Keine nachgewiesene allgemeine ImGui-Grenze für die Zeilenintegration. Untersch
 [Quellstand 51e596c](https://github.com/InvaliderName/ImGuiLab/commit/51e596c) · [Release 0.2.0.0 aus 14da89a](https://github.com/InvaliderName/ImGuiLab/releases/tag/v0.2.0.0) · [Prüflauf 52049045827](https://github.com/InvaliderName/ImGuiLab/actions/runs/52049045827).
 
 Build ohne Fehler oder Warnungen. Paket und API-15-Manifest gültig. Beide öffentlichen Downloads stimmen bytegenau mit den geprüften CI-Dateien überein (SHA-256 des ZIP 090ED4920379A7EF5D7C7C830DEA4DEE6E387379265727B53E25D687746A0355). Der einmalig an den geprüften Vorgänger gebundene Release-Auslöser wurde zurückgestellt. Stand für die visuelle Nutzerabnahme bereit. Kein Tracker-Release.
+
+## Veröffentlichung 0.2.0.1 · 27.12.2026
+
+[Quellstand a915d02](https://github.com/InvaliderName/ImGuiLab/commit/a915d02) · [Testversion aus 7439729](https://github.com/InvaliderName/ImGuiLab/releases/tag/v0.2.0.1) · [Build und öffentliche Downloadprüfung](https://github.com/InvaliderName/ImGuiLab/actions/runs/52127327380).
+
+0 Warnungen, 0 Fehler. Paket und API-15-Manifest gültig. Beide öffentlichen Downloads stimmen laut SHA-256 mit den geprüften Release-Artefakten überein. ZIP SHA-256 8015352123BE5253F573DFF5EF0F11023F75FA37E323CF577167D2D3C8F49B79. Der einmalige Veröffentlichungsauslöser wurde zurückgestellt. Ingame-Abnahme des Feinschliffs steht aus.
