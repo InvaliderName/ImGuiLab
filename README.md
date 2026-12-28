@@ -10,6 +10,10 @@ Die native Designprobe öffnet mit **/ptui → Materialien**. [Installationsquel
 
 Lokal mit API 15 kompiliert. Acht Beschriftungen und bekannte Fehlmengen gegen die Herkunftszeilen geprüft. ZIP und Manifest validiert. Keine Ingame-Prüfung durch Work. Produktive Filter, Bestandsbearbeitung und Integration folgen erst nach Freigabe im Tracker.
 
+## Veröffentlichung der Probe 0.2.2.0
+
+[Quellstand ac79beb](https://github.com/InvaliderName/ImGuiLab/commit/ac79beb) · [Release 9d2eada](https://github.com/InvaliderName/ImGuiLab/releases/tag/v0.2.2.0) · [SDK-Build und öffentliche Downloads](https://github.com/InvaliderName/ImGuiLab/actions/runs/52355869348). Keine Fehler oder Warnungen. Manifest und ZIP per SHA-256 bestätigt. ZIP-Prüfsumme `33C6A65FD9E8A18FAD80396E900F6FB4A95FD4059693A0539AC3B8107C614EB5`. Der reguläre Workflow wurde wiederhergestellt. Die Freigabe zur Veröffentlichung der Probe gilt ausschließlich für ImGuiLab.
+
 ---
 
 # ImGuiLab · Library 0.2.1.0
