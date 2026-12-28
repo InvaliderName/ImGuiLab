@@ -18,7 +18,7 @@ internal sealed partial class Mix
 
     public void Draw()
     {
-        if(!Visible)return;
+        if(!Visible && !libraryOpen)return;
         scale=ImGui.GetTextLineHeight()/14;
         foreach(var (key,c) in Palette)ImGui.PushStyleColor(key,Color(c));
         ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding,Vector2.Zero);
@@ -28,6 +28,17 @@ internal sealed partial class Mix
         ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding,5*scale);
         ImGui.PushStyleVar(ImGuiStyleVar.ScrollbarSize,9*scale);
         ImGui.PushStyleVar(ImGuiStyleVar.PopupRounding,8*scale);
+        try
+        {
+            if(Visible)DrawBoardWindow();
+            if(libraryOpen)DrawLibrary();
+        }
+        finally { ImGui.PopStyleVar(7); ImGui.PopStyleColor(Palette.Length); }
+    }
+
+    private void DrawBoardWindow()
+    {
+        if(focusBoard){ ImGui.SetNextWindowFocus(); ImGui.SetNextWindowCollapsed(false); focusBoard=false; }
         var screen=ImGui.GetMainViewport().WorkSize;
         ImGui.SetNextWindowSize(Vector2.Min(screen*.95f,Size(1008,760)),ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowSizeConstraints(Vector2.Min(screen*.93f,Size(408,430)),new(10000,10000));
@@ -50,7 +61,7 @@ internal sealed partial class Mix
             if(Button("Zurücksetzen",width-96,foot+5,90,0,25,Dim,12))Open("reset");
             Dialog();
         }
-        finally { ImGui.End();ImGui.PopStyleVar(7);ImGui.PopStyleColor(Palette.Length); }
+        finally { ImGui.End(); }
     }
 
     private void Star(float x,float y,float r)
@@ -77,9 +88,7 @@ internal sealed partial class Mix
             {
                 if(name=="Einstellungen")Open("settings");
                 else if(name=="Diagnose")Open("info");
-                else if(editing)Open("leave");
-                else if(name=="Vorlagen")Open("presets");
-                else { materials=false;query="";resetScroll=true; }
+                else ShowLibrary(name=="Vorlagen");
             }
             x+=w+4;
         }
@@ -123,8 +132,9 @@ internal sealed partial class Mix
             x+=64;
         }
         int font=Narrow?17:21;
-        Label(x,cy-9,"Zodiac Relic",White,font,160,true);
-        float tag=x+Length("Zodiac Relic",font)+10;
+        float titleRoom=Math.Clamp(width-x-(Narrow?214:Medium?350:435),76,330);
+        Label(x,cy-9,chosen.Name,White,font,titleRoom,true);
+        float tag=x+Math.Min(titleRoom,Length(chosen.Name,font))+10;
         string status=preset?"Vorlage":editing?"Entwurf":"Aktiv";
         float tw=Length(status,11)+16;
         Box(tag,cy-18,tw,19,0x1f363a,9,0x315054);
@@ -138,7 +148,7 @@ internal sealed partial class Mix
             Label(tx,cy-6,$"{a} / {b} Phasen",Dim,12);
             Label(tx,cy-6,Percent(a,b)+" %",Warn,13,w,true,1);
             Track(tx,cy+8,w,6,a,b);
-            if(Button("Bearbeiten",Narrow?x:end-86,by,86,Accent))Edit(false);
+            if(Button("Bearbeiten",Narrow?x:end-86,by,86,Accent))Edit(preset);
         }
         else
         {

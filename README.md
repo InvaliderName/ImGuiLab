@@ -1,4 +1,14 @@
-# ImGuiLab · Mix 0.2.0.1
+# ImGuiLab · Library 0.2.1.0
+
+## Visuelle Zwischenabnahme
+
+Mit /ptui im Hauptfenster auf **Projekte** klicken. Die Bibliothek ist ein eigenes verschiebbares Fenster. Vorlagen zeigt eigene Einträge und den leeren Bereich für integrierte Vorlagen. Der Arbeitsbereich bleibt beim Öffnen unverändert.
+
+1. Ordner aufklappen, Fenster schmaler ziehen und durch die Liste scrollen. Lange Einträge überfahren. Eine Zeile auswählen und die Hervorhebung beim Wiederöffnen prüfen.
+2. Unten **Bibliothek offen lassen** einschalten. Einträge auf Ordner oder „Ohne Ordner“ ziehen. Auf einer Eintragszeile ober- oder unterhalb der Mitte ablegen. Ordner lassen sich untereinander verschieben. Rechtsklick zeigt Beispielaktionen. Plus legt lokale Muster an.
+3. Zwischen Projekten und Vorlagen wechseln. Breite, Lesbarkeit, Auswahl, Zielmarkierung und Anordnung der Aktionen beurteilen.
+
+Reine Gestaltungsprobe. Die Einträge verwenden denselben Musterinhalt mit wechselndem Titel. Kontextmenüs sind exemplarisch. Während der Lab-Bearbeitung ggf. erst den Entwurf schließen und nochmals auswählen. Keine produktiven Daten, kein dauerhafter Zustand. Der produktive Projekt-Editor wird separat entwickelt. Keine Ingame-Prüfung durch Work.
 
 Eigenständige native Designprobe für Dalamud API 15. Unter /xlsettings → Experimental → Custom Plugin Repositories die bestehende Adresse aktivieren und unter /xlplugins **Project Tracker UI Lab** installieren oder aktualisieren.
 

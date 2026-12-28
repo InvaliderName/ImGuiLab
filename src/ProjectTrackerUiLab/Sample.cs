@@ -115,10 +115,11 @@ internal sealed partial class Mix
     {
         if(!apply) jobs=backup;
         selected=Math.Min(selected,jobs.Count-1);
-        backup=[]; editing=preset=false; query=""; panel=false;
+        backup=[]; editing=false; preset=chosen.Template; query=""; panel=false;
     }
     private void Reset()
     {
+        ResetLibrary();
         jobs=Sample(); backup=[]; selected=density=1; layout=order=0;
         editing=preset=materials=missing=sidebar=panel=false;
         notes=resetScroll=true; rail=222; query="";
