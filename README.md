@@ -69,3 +69,7 @@ Build ohne Fehler oder Warnungen. Paket und API-15-Manifest gültig. Beide öffe
 [Quellstand a915d02](https://github.com/InvaliderName/ImGuiLab/commit/a915d02) · [Testversion aus 7439729](https://github.com/InvaliderName/ImGuiLab/releases/tag/v0.2.0.1) · [Build und öffentliche Downloadprüfung](https://github.com/InvaliderName/ImGuiLab/actions/runs/52127327380).
 
 0 Warnungen, 0 Fehler. Paket und API-15-Manifest gültig. Beide öffentlichen Downloads stimmen laut SHA-256 mit den geprüften Release-Artefakten überein. ZIP SHA-256 8015352123BE5253F573DFF5EF0F11023F75FA37E323CF577167D2D3C8F49B79. Der einmalige Veröffentlichungsauslöser wurde zurückgestellt. Ingame-Abnahme des Feinschliffs steht aus.
+
+## Veröffentlichung 0.2.1.0 · 28.12.2026
+
+[Library-Quellstand ee84ef9](https://github.com/InvaliderName/ImGuiLab/commit/ee84ef9) und [Release cdbacb9](https://github.com/InvaliderName/ImGuiLab/releases/tag/v0.2.1.0). Lokal Startdaten, Abbruch, Reset, Umfang der Listen und Paket validiert. [SDK-Build und Prüfung der öffentlichen Downloads](https://github.com/InvaliderName/ImGuiLab/actions/runs/52209894371) mit 0 Fehlern und 0 Warnungen. ZIP SHA-256 F4FC191855C72E84E136DFB2A3A924C66EE4F8FD1AB003D1248429EDDE6AF165. Regulärer Workflow wiederhergestellt. Visuelle Freigabe offen.
