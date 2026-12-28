@@ -24,9 +24,7 @@ internal sealed partial class Mix
         }
     }
 
-    private static readonly (string Name,int? Stock,int Need)[] Stock=[
-        ("Alexandrite",16,40),("Alumina Salts",3,6),("Atma of the Lion",1,8),("Battledance Materia III",0,2),
-        ("Radz-at-Han Quenching Oil",null,7),("Silver Ingot",60,120),("Thavnairian Mist",6,6)];
+
     private static List<Entry> Sample()
     {
         string[] phases=["Zodiac","Zenith","Atma","Animus","Novus","Nexus","Zodiac Braves","Zodiac Zeta"];
@@ -85,7 +83,7 @@ internal sealed partial class Mix
     }
     private List<Entry> jobs=Sample(), backup=[];
     private int selected=1,density=1,layout,order;
-    private bool editing,preset,materials,missing,sidebar,notes=true,resetScroll;
+    private bool editing,preset,materials=true,missing,sidebar,notes=true,resetScroll;
     private string query="";
     private float rail=222;
     private static readonly string[] Densities=["Komfortabel","Kompakt","Dicht"];

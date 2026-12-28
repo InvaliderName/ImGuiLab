@@ -1,3 +1,17 @@
+# ImGuiLab · Materialübersicht 0.2.2.0
+
+Die native Designprobe öffnet mit **/ptui → Materialien**. [Installationsquelle](https://github.com/InvaliderName/ImGuiLab/releases/latest/download/repo.json). Nur lokale Beispieldaten, keine Verbindung zum Tracker.
+
+## Zwischenabnahme · offen
+
+1. Onyx überfahren. Im Balken stehen 114 (100) / 300 · 38 %, rechts fehlen 186. Im Tooltip sind in A 100 abgeschlossen und 14 dem zweiten Step zugeteilt. In B fehlen 100 auf Phasenebene. Cobalt Ingot zeigt 70 (30) / 90 · 78 %.
+2. Silver Ingot ist vollständig durch Bestand gedeckt (gelb), Darksteel Ingot abgeschlossen (grün). Bei Alumina Salts bleibt ein Drittel grün, der Rest grau. Fragezeichen kennzeichnen unbekannte Werte. Battledance Materia III demonstriert den bestätigten Nullbestand.
+3. Fenster schmaler ziehen und die Beschriftung mit dem vollständigen Tooltip vergleichen. Bei Thavnairian Mist über dem Balken bleiben und mit Bild ab/auf zwischen den zehn Instanzen blättern. Bitte Lesbarkeit und diese Begrenzung des Tooltips beurteilen.
+
+Lokal mit API 15 kompiliert. Acht Beschriftungen und bekannte Fehlmengen gegen die Herkunftszeilen geprüft. ZIP und Manifest validiert. Keine Ingame-Prüfung durch Work. Produktive Filter, Bestandsbearbeitung und Integration folgen erst nach Freigabe im Tracker.
+
+---
+
 # ImGuiLab · Library 0.2.1.0
 
 ## Visuelle Zwischenabnahme

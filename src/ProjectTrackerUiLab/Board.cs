@@ -184,6 +184,7 @@ internal sealed partial class Mix
         // English item names and icon numbers from the local Lumina Item sheet.
         uint icon=title switch
         {
+            "Onyx"=>21332,"Cobalt Ingot"=>20802,"Darksteel Ingot"=>20804,
             "Silver Ingot"=>20810,"Alumina Salts"=>22610,"Battledance Materia III"=>20215,
             "Thavnairian Mist"=>20661,"Atma of the Lion"=>26029,"Alexandrite"=>21290,
             "Radz-at-Han Quenching Oil"=>22636,_=>0
@@ -312,36 +313,5 @@ internal sealed partial class Mix
             ImGui.TextUnformatted(row.Name+(hasNote?"\n"+row.Note:""));
             ImGui.PopTextWrapPos();ImGui.EndTooltip();
         }
-    }
-    private void Materials(float w)
-    {
-        Label(12,18,"Material",White,13,100,true);
-        Label(w-106,18,"Fortschritt",Dim,12,94,false,1);
-        float y=40;
-        var list=Stock.Where(t=>t.Name.Contains(query,StringComparison.OrdinalIgnoreCase)&&(!missing||t.Stock<t.Need));
-        if(order==1)list=list.OrderByDescending(t=>t.Need-t.Stock);
-        foreach(var (title,have,need) in list)
-        {
-            float cy=y+RowHeight*.5f;
-            Box(0,y,w,RowHeight,0x181c2a);
-            MaterialIcon(title,12,cy);
-            float end=w-11;
-            if(have is int a)
-            {
-                float bar=(w-24)*.35f;
-                end-=bar;
-                Box(end,cy-9,bar,18,0x373850,4);
-                Box(end,cy-9,bar*Percent(a,need)/100f,18,a==need?0x4c8382:0x90806b,4);
-                Label(end,cy,Percent(a,need)+" %",White,13,bar,true,.5f);
-                Label(end-90,cy,$"{a}/{need}",White,13,54,false,1);
-                Label(end-35,cy,$" ({need-a})",Bad,13,35);
-                end-=85;
-            }
-            else {Label(end-185,cy,"Bestand unbekannt · Bedarf "+need,Dim,12,185,false,1);end-=188;}
-            Label(39,cy,title,White,13,end-42);
-            Move(0,y);ImGui.Dummy(Size(w,RowHeight));if(ImGui.IsItemHovered())ImGui.SetTooltip(title);
-            y+=RowHeight+1;
-        }
-        if(y==40)Label(0,65,"Keine passenden Materialien",Dim,13,w,false,.5f);
     }
 }
